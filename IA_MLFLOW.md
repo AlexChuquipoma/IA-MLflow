@@ -1,16 +1,22 @@
 # Práctica: Optimización - Redes Neuronales
- <center>
+
+<div align="center">
 <img src="https://www.rededucom.org/img/proyectos/14/galeria/big/universidad-salesiana.jpg" width="200">
 
-**Dataset:**  Breast Cancer Wisconsin Diagnostic Dataset (WDBC)
+**Dataset:** Breast Cancer Wisconsin Diagnostic Dataset (WDBC)
 
-**Autor:** Erika Contreras, Alexander Chuquipoma  
+**Autores:** Erika Contreras, Alexander Chuquipoma  
 
-**Objetivo:**  Desarrollar y evaluar un modelo base de Red Neuronal con Keras
+**Objetivo:** Desarrollar y evaluar un modelo base de Red Neuronal con Keras
 
-**UCI Dataset Usado: Breast Cancer Wisconsin (Diagnostic)** https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
+**UCI Dataset Usado:** [Breast Cancer Wisconsin (Diagnostic)](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic)
+</div>
 
-    DESCRIPCION DEL DATASET
+---
+
+## DESCRIPCIÓN DEL DATASET
+
+## DESCRIPCIÓN DEL DATASET
 
 * El Breast Cancer Wisconsin Diagnostic Dataset (WDBC) es un conjunto de datos biomédico ampliamente utilizado para la clasificación del cáncer de mama. Contiene 569 muestras obtenidas mediante biopsias por aspiración con aguja fina (Fine Needle Aspiration), donde cada muestra describe características morfológicas de células tumorales procesadas digitalmente.
 
@@ -20,7 +26,9 @@
 
 * La distribución de clases presenta un ligero desbalance, con un 62.7% de tumores benignos y 37.3% malignos, por lo que se recomienda aplicar técnicas de balanceo como SMOTE durante el preprocesamiento.
 
-IMPORTACIONES
+---
+
+## IMPORTACIONES
 
 
 
@@ -61,7 +69,7 @@ sns.set_theme(style="white", palette="pastel")
 
 ```
 
-DESCRIPCIÓN Y TRANSFORMACIÓN DE VARIABLES
+## DESCRIPCIÓN Y TRANSFORMACIÓN DE VARIABLES
 
 
 ```python
@@ -260,7 +268,7 @@ print("  - Consola: Tabla con diseño fancy_grid")
       - Consola: Tabla con diseño fancy_grid
 
 
-<h1> 1. CARGA Y EXPLORACIÓN DE DATOS
+## 1. CARGA Y EXPLORACIÓN DE DATOS
 
 
 
@@ -467,7 +475,7 @@ print(df["Diagnosis"].value_counts(normalize=True))
 
 * La distribución de la variable objetivo muestra un desbalance moderado: 62.7% benignos y 37.3% malignos.
 
-<h1>2. ANALISIS EXPLORATORIO
+## 2. ANÁLISIS EXPLORATORIO
 
 
 
@@ -528,7 +536,7 @@ Benignos: valores usuales entre 10–14 mm, con máximos cerca de 17 mm.
 
 * Los datos evidencian patrones numéricos claros que permiten discriminar eficazmente entre tumores benignos y malignos.
 
-<h1> 3. PREPROCESAMIENTO DE DATOS
+## 3. PREPROCESAMIENTO DE DATOS
 
 
 
@@ -614,7 +622,7 @@ print(f"  Desviación estándar aprox.: {X_train_res_scaled.std():.4f}")
 
 * Se aplicó StandardScaler, logrando que las características del conjunto de entrenamiento tengan una media cercana a 0.0000 y una desviación estándar aproximada de 1.0.
 
-<h1> 4. MODELO BASE - RED NEURONAL
+## 4. MODELO BASE - RED NEURONAL
 
 
 * Obtuvo un accuracy de 0.9123, mostrando un buen desempeño general. Para la clase Benigno (0), el modelo alcanzó recall = 1.00, es decir, clasificó correctamente los 72 casos benignos sin errores.
@@ -625,10 +633,9 @@ print(f"  Desviación estándar aprox.: {X_train_res_scaled.std():.4f}")
 
 * El F1-score global de 0.8649 confirma que, aunque el modelo funciona bien, todavía presenta dificultades para identificar todos los tumores malignos.
 
-<h1> 5.  MODELO OPTIMIZADO / OPTIMIZACIÓN DE LA RED NEURONAL
+## 5. MODELO OPTIMIZADO - OPTIMIZACIÓN DE LA RED NEURONAL
 
-
-RN OPTIMIZADA – PARÁMETROS DEL MODELO
+### Parámetros del Modelo Optimizado
 
 
 ```python
@@ -969,7 +976,8 @@ print(classification_report(y_test, y_pred_opt, target_names=['Benigno (0)', 'Ma
     WARNING:tensorflow:5 out of the last 9 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7dda214249a0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
 
 
-    [1m1/4[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m0s[0m 106ms/step
+    
+[1m1/4[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m0s[0m 106ms/step
 
     WARNING:tensorflow:6 out of the last 12 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7dda214249a0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
 
@@ -1005,7 +1013,7 @@ print(classification_report(y_test, y_pred_opt, target_names=['Benigno (0)', 'Ma
 
 * Con un F1-score de 0.9756, el modelo demuestra un equilibrio casi perfecto entre precisión y recall, mostrando una capacidad de generalización muy alta.
 
-<h1> 6. COMPARACIÓN DE MODELOS
+## 6. COMPARACIÓN DE MODELOS
 
 
 
@@ -1071,7 +1079,7 @@ El modelo optimizado es claramente superior: mantiene la precisión en tumores b
 
  Por lo tanto, es mucho más adecuado para aplicaciones clínicas donde es fundamental no pasar por alto casos malignos.
 
-<h1> 7. VISUALIZACIONES DE ENTRENAMIENTO Y MÉTRICAS
+## 7. VISUALIZACIONES DE ENTRENAMIENTO Y MÉTRICAS
 
 
 
@@ -1202,7 +1210,7 @@ print("✓ Comparación de métricas y matrices de confusión guardada: wdbc_05_
 * La curva de accuracy evidencia que el modelo optimizado alcanza una precisión estable y elevada, mientras que el modelo base se queda muy por debajo.
 
 
-<h1> 9. PREDICCIÓN CON NUEVOS SAMPLES
+## 8. PREDICCIÓN CON NUEVOS SAMPLES
 
 
 
@@ -1341,7 +1349,7 @@ El Ejemplo F mostró una probabilidad muy baja (0.0001), reflejando un patrón t
 
 Estas predicciones indican que el modelo es capaz de distinguir correctamente patrones sutiles y que mantiene buena sensibilidad incluso en situaciones clínicas ambiguas.
 
-<h1> CONCLUSIONES
+## CONCLUSIONES
 
 * El análisis inicial reveló un conjunto de datos bien estructurado, sin valores faltantes y con variables morfológicas fuertemente asociadas al diagnóstico, especialmente radius_mean, perimeter_worst y concave_points_worst. Aunque las clases estaban moderadamente desbalanceadas (63% benignas, 37% malignas), el uso de SMOTE permitió corregir esta asimetría y mejorar el rendimiento del modelo.
 
@@ -1353,7 +1361,7 @@ Estas predicciones indican que el modelo es capaz de distinguir correctamente pa
 
 
 
-<h1> REFERENCIAS
+## REFERENCIAS
 
 Wolberg, W. H., & Mangasarian, O. L. (1990). Multisurface method of pattern
     separation for medical diagnosis applied to breast cytology. Proceedings
@@ -1370,10 +1378,9 @@ Chollet, F. (2017). Deep Learning with Python. Manning Publications.
 Kingma, D. P., & Ba, J. (2014). Adam: A method for stochastic optimization.
     arXiv preprint arXiv:1412.6980.
 
-GUARDAR CODIGO ORIGINAL
+---
 
-
- <H1> IMPLEMENTACION - MLFLOW
+## IMPLEMENTACIÓN - MLFLOW
 
 
 ```python
